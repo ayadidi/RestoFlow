@@ -1,0 +1,14 @@
+/vendor/
+/node_modules/
+/var/
+/.env.local
+/.env.local.php
+/.env.*.local
+/.env
+/config/secrets/*/*.decrypt.private.php
+/.idea/
+/.vscode/
+*.log
+*.sql
+*.zip
+.DS_Store

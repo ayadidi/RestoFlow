@@ -1,0 +1,2 @@
+# Workflow livré
+Commande mono-ligne : verrouillage des ingrédients par identifiant, réservation atomique. PENDING → PREPARING → READY → SERVED. Annulation possible avant service. Service verrouille la ligne, libère les réservations et déduit le stock dans une transaction ; un deuxième service est refusé. Les mouvements manuels ne peuvent pas réduire le stock sous les réservations. Les quantités de démonstration sont en grammes ; conversion et autres unités non livrées. Le tableau de bord ne compte que les lignes servies.

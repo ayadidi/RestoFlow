@@ -1,0 +1,24 @@
+security:
+  password_hashers:
+    Symfony\Component\Security\Core\User\InMemoryUser: auto
+  role_hierarchy:
+    ROLE_MANAGER: [ROLE_WAITER, ROLE_KITCHEN]
+  providers:
+    demo:
+      memory:
+        users:
+          manager: { password: '%env(MANAGER_HASH)%', roles: [ROLE_MANAGER] }
+          serveur: { password: '%env(WAITER_HASH)%', roles: [ROLE_WAITER] }
+          cuisine: { password: '%env(KITCHEN_HASH)%', roles: [ROLE_KITCHEN] }
+  firewalls:
+    main:
+      provider: demo
+      lazy: true
+      form_login: { login_path: login, check_path: login, enable_csrf: true }
+      logout: { path: logout, target: login, enable_csrf: true }
+  access_control:
+    - { path: ^/login$, roles: PUBLIC_ACCESS }
+    - { path: ^/gestion, roles: ROLE_MANAGER }
+    - { path: ^/cuisine, roles: ROLE_KITCHEN }
+    - { path: ^/commande, roles: ROLE_WAITER }
+    - { path: ^/, roles: IS_AUTHENTICATED_FULLY }

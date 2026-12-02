@@ -1,0 +1,1 @@
+<form method="post" action="{{ path('transition',{id:l.id,next:next}) }}"><input type="hidden" name="_token" value="{{ csrf_token('action') }}"><button class="btn btn-outline-success btn-sm mt-2">{{ label }}</button></form>
